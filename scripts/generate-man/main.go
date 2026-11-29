@@ -7,8 +7,10 @@
 package main
 
 import (
+	"fmt"
 	"log"
 	"os"
+	"strconv"
 	"time"
 
 	"github.com/spf13/cobra/doc"
@@ -23,11 +25,14 @@ func main() {
 		log.Fatal(err)
 	}
 
-	now := time.Now()
+	date, err := buildDate()
+	if err != nil {
+		log.Fatal(err)
+	}
 	header := &doc.GenManHeader{
 		Title:   "PIN",
 		Section: "1",
-		Date:    &now,
+		Date:    &date,
 		Source:  "pin",
 		Manual:  "Pin Manual",
 	}
@@ -35,4 +40,17 @@ func main() {
 	if err := doc.GenManTree(cli.Root(), header, "man"); err != nil {
 		log.Fatal(err)
 	}
+}
+
+// UTC so the header date does not depend on the build machine's timezone.
+func buildDate() (time.Time, error) {
+	epoch := os.Getenv("SOURCE_DATE_EPOCH")
+	if epoch == "" {
+		return time.Now().UTC(), nil
+	}
+	seconds, err := strconv.ParseInt(epoch, 10, 64)
+	if err != nil {
+		return time.Time{}, fmt.Errorf("invalid SOURCE_DATE_EPOCH: %w", err)
+	}
+	return time.Unix(seconds, 0).UTC(), nil
 }
