@@ -30,7 +30,6 @@ func main() {
 		log.Fatal(err)
 	}
 	header := &doc.GenManHeader{
-		Title:   "PIN",
 		Section: "1",
 		Date:    &date,
 		Source:  "pin",
