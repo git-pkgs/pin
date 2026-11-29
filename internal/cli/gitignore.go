@@ -11,11 +11,8 @@ import (
 	pin "github.com/git-pkgs/pin"
 )
 
-// warnGitIgnored warns when git ignores files that sync just wrote. A bare
-// vendor/ line in .gitignore (common in Go repos) matches the default
-// out: "static/vendor", so git status hides the files and the next commit
-// ships a pin.lock that references files not in the tree. Outside a git
-// work tree, or without git on PATH, it prints nothing.
+// warnGitIgnored warns when git ignores files that sync just wrote, since
+// git status then hides them.
 func warnGitIgnored(w io.Writer, dir string, res *pin.SyncResult) {
 	if res == nil || res.Lock == nil || len(res.Written) == 0 {
 		return
