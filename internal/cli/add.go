@@ -31,6 +31,7 @@ browser || module || main) from the package's package.json.`,
 			if err != nil {
 				return err
 			}
+			warnGitIgnored(cmd.ErrOrStderr(), opts.Dir, res.SyncResult)
 			out := cmd.OutOrStdout()
 			fmt.Fprintf(out, "added %s %s (resolved %s)\n", res.Entry.Name, res.Entry.Version, res.Resolved)
 			if res.SyncResult != nil {

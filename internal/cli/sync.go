@@ -64,6 +64,7 @@ Common CI flags:
 			if err != nil {
 				return err
 			}
+			warnGitIgnored(cmd.ErrOrStderr(), opts.Dir, res)
 			out := cmd.OutOrStdout()
 			if jsonOut {
 				encoded, err := pin.EncodeLock(res.Lock)

@@ -22,6 +22,7 @@ func newUpdateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
+			warnGitIgnored(cmd.ErrOrStderr(), opts.Dir, res)
 			out := cmd.OutOrStdout()
 			fmt.Fprintf(out, "updated %d assets (%d changed, %d unchanged)\n",
 				len(res.Lock.Assets), len(res.Changes.Updated)+len(res.Changes.Added), len(res.Changes.Unchanged))
