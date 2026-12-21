@@ -12,7 +12,7 @@ require (
 	github.com/git-pkgs/registries v0.16.0
 	github.com/git-pkgs/sbom v0.2.0
 	github.com/git-pkgs/sigstore v0.2.1
-	github.com/git-pkgs/spdx v0.3.6
+	github.com/git-pkgs/spdx v0.3.7
 	github.com/git-pkgs/vers v0.7.2
 	github.com/sigstore/sigstore-go v1.4.1
 	github.com/spf13/cobra v1.10.2
