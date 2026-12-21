@@ -3,7 +3,7 @@ module github.com/git-pkgs/pin
 go 1.27.5
 
 require (
-	github.com/git-pkgs/archives v0.12.0
+	github.com/git-pkgs/archives v0.13.0
 	github.com/git-pkgs/attestation v0.2.0
 	github.com/git-pkgs/cooldown v0.3.1
 	github.com/git-pkgs/forge v0.11.0
